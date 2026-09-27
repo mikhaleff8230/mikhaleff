@@ -1043,9 +1043,9 @@ button { font: inherit; }
 .collection-work-browser__toolbar button.is-active::after { transform: scaleX(1); }
 .collection-work-browser__modes span { color: var(--color-muted); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
 .collection-work-browser__items--grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(3rem, 5vw, 6rem) clamp(1rem, 3vw, 3rem); padding-top: 1.2rem; }
-.collection-work-browser__items--grid a > span { position: relative; display: block; aspect-ratio: 1.28 / 1; overflow: hidden; background: var(--color-bg-soft); }
-.collection-work-browser__items img { object-fit: cover; transition: transform var(--motion-slow) var(--ease-gallery); }
-.collection-work-browser__items a:hover img { transform: scale(var(--hover-zoom)); }
+.collection-work-browser__items--grid a > span { position: relative; display: block; aspect-ratio: var(--artwork-ratio, 4 / 5); overflow: hidden; background: var(--color-bg-soft); }
+.collection-work-browser__items img { object-fit: contain; transition: transform var(--motion-slow) var(--ease-gallery); }
+.collection-work-browser__items a:hover img { transform: none; }
 .collection-work-browser__items strong, .collection-work-browser__items small { display: inline-block; margin-top: 0.8rem; font-family: var(--font-body-serif); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; }
 .collection-work-browser__items small { display: block; margin-top: 0.35rem; color: var(--color-muted); font-family: var(--font-ui); }
 .collection-work-browser__items a > b { float: right; margin-top: 0.8rem; font-size: 0.9rem; font-weight: 400; }
