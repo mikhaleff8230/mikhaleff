@@ -63,6 +63,7 @@ export type ArtworkCard = {
   trueScaleEnabled?: boolean;
   series?: string;
   status?: string;
+  availability?: string;
   showPrice?: boolean;
   price?: number;
   currency?: string;

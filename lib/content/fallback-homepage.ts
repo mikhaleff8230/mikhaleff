@@ -100,6 +100,7 @@ const fallbackArtworkEntries = [
 
 export const fallbackArtworks: readonly ArtworkCard[] = fallbackArtworkEntries.map((artwork, index, artworks) => ({
   ...artwork,
+  availability: artwork.status === "Available" ? "available" : "private-collection",
   widthCm: Number.parseFloat(artwork.dimensions.split("×")[0]),
   heightCm: Number.parseFloat(artwork.dimensions.split("×")[1]),
   viewInSpaceEnabled: true,
