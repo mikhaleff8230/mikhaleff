@@ -38,6 +38,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
       </section>
       <div className="about-layout">
+        <nav className="about-toc" aria-label={aboutContent.pageTitle.replace(/\n/g, " ")}>
+          {menu.map(([href, label]) => <a href={href} key={href}>{label}</a>)}
+          <Link href={`/${locale}/contact`}>{labels.contact}</Link>
+        </nav>
         <div className="about-chapters">
           <section id="biography" className="about-chapter about-chapter--portrait">
             <div className="about-chapter__image"><Image src={aboutContent.portrait.src} alt={aboutContent.portrait.alt} fill sizes="(max-width: 767px) 100vw, 52vw" /></div>
