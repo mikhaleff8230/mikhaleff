@@ -14,31 +14,14 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     const nativeTouch = window.matchMedia("(max-width: 767px), (pointer: coarse)");
     reducedMotionRef.current = reducedMotion.matches;
 
-    let snapTimer = 0;
-    let snapping = false;
     let lenis: Lenis | null = null;
     let tick: ((time: number) => void) | null = null;
-
-    const softlyAlignNearestScene = () => {
-      if (!lenis || snapping || document.body.style.overflow === "hidden") return;
-      const scenes = [...document.querySelectorAll<HTMLElement>(".artwork-page [data-scroll-scene]")];
-      if (scenes.length < 2) return;
-      const nearest = scenes.reduce((closest, scene) => Math.abs(scene.getBoundingClientRect().top) < Math.abs(closest.getBoundingClientRect().top) ? scene : closest);
-      const distance = Math.abs(nearest.getBoundingClientRect().top);
-      if (distance < 2 || distance > window.innerHeight * 0.14) return;
-      snapping = true;
-      lenis.scrollTo(nearest, { duration: 0.7, easing: (value) => 1 - Math.pow(1 - value, 3), onComplete: () => { snapping = false; } });
-    };
 
     if (!reducedMotion.matches && !nativeTouch.matches) {
       gsap.registerPlugin(ScrollTrigger);
       lenis = new Lenis({ lerp: 0.08, smoothWheel: true, wheelMultiplier: 0.9, touchMultiplier: 1, autoRaf: false });
       lenisRef.current = lenis;
-      const onLenisScroll = () => {
-        ScrollTrigger.update();
-        window.clearTimeout(snapTimer);
-        if (!snapping) snapTimer = window.setTimeout(softlyAlignNearestScene, 170);
-      };
+      const onLenisScroll = () => ScrollTrigger.update();
       lenis.on("scroll", onLenisScroll);
       tick = (time: number) => lenis?.raf(time * 1000);
       gsap.ticker.add(tick);
@@ -67,7 +50,6 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
     document.addEventListener("click", onAnchorClick);
     return () => {
-      window.clearTimeout(snapTimer);
       document.removeEventListener("click", onAnchorClick);
       if (tick) gsap.ticker.remove(tick);
       lenis?.destroy();

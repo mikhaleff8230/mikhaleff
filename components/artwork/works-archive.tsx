@@ -3,6 +3,7 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
@@ -18,9 +19,9 @@ const placements: Placement[] = [
 ];
 
 export function WorksArchive({ locale, artworks }: { locale: string; artworks: readonly ArtworkCard[] }) {
-  const [mode, setMode] = useState<ViewMode>("exhibition");
+  const [mode, setMode] = useState<ViewMode>("grid");
   const labels = getInterfaceCopy(locale).works;
-  const [preview, setPreview] = useState<ArtworkCard>(artworks[0]);
+  const [previewSlug, setPreviewSlug] = useState<string>();
   const [year, setYear] = useState("all");
   const [medium, setMedium] = useState("all");
   const [availableOnly, setAvailableOnly] = useState(false);
@@ -31,13 +32,7 @@ export function WorksArchive({ locale, artworks }: { locale: string; artworks: r
   const mediums = [...new Set(artworks.map((artwork) => artwork.medium))].sort();
   const filtered = artworks.filter((artwork) => (year === "all" || artwork.year === year) && (medium === "all" || artwork.medium === medium) && (!availableOnly || artwork.availability === "available"));
   const exhibitionWorks = availableOnly ? filtered : filtered.filter((artwork) => artwork.exhibitionFeatured);
-
-  useEffect(() => {
-    const saved = sessionStorage.getItem("mikhaleff-works-mode") as ViewMode | null;
-    requestAnimationFrame(() => {
-      if (saved && ["exhibition", "grid", "list"].includes(saved)) setMode(saved);
-    });
-  }, []);
+  const preview = filtered.find((artwork) => artwork.slug === previewSlug) ?? filtered[0];
 
   useEffect(() => {
     if (mode !== "exhibition" || !stageRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -50,19 +45,9 @@ export function WorksArchive({ locale, artworks }: { locale: string; artworks: r
     return () => context.revert();
   }, [mode, exhibitionWorks.length]);
 
-  const chooseMode = (nextMode: ViewMode) => {
-    setMode(nextMode);
-    sessionStorage.setItem("mikhaleff-works-mode", nextMode);
-  };
-
   const openArtwork = (artwork: ArtworkCard) => {
     trackEvent("view_artwork", { artwork: artwork.slug, source: mode });
-    sessionStorage.setItem("mikhaleff-exhibition-scroll", String(window.scrollY));
-    sessionStorage.setItem("mikhaleff-selected-artwork", artwork.slug);
-    const navigate = () => router.push(`/${locale}/works/${artwork.slug}`);
-    const transition = document.startViewTransition;
-    if (transition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) transition.call(document, navigate);
-    else navigate();
+    router.push(`/${locale}/works/${artwork.slug}`);
   };
 
   const moveStage = (event: PointerEvent<HTMLDivElement>) => {
@@ -88,7 +73,7 @@ export function WorksArchive({ locale, artworks }: { locale: string; artworks: r
           <i aria-hidden="true" />
           <button type="button" aria-pressed={availableOnly} onClick={() => { setAvailableOnly((value) => !value); trackEvent("filter_works", { availability: availableOnly ? "all" : "available" }); }}>{labels.available}</button>
         </div>
-        <div className="works-modes">{(["exhibition", "grid", "list"] as const).map((item) => <button key={item} onClick={() => chooseMode(item)} aria-pressed={mode === item}>{labels[item]}</button>)}</div>
+        <div className="works-modes">{(["grid", "list", "exhibition"] as const).map((item) => <button key={item} onClick={() => setMode(item)} aria-pressed={mode === item}>{labels[item]}</button>)}</div>
       </div>
 
       {mode === "exhibition" && (
@@ -109,11 +94,19 @@ export function WorksArchive({ locale, artworks }: { locale: string; artworks: r
 
       {mode === "grid" && (
         <div className="archive-grid">
-          {filtered.map((artwork, index) => (
-            <button data-shape={index % 3} data-index={index} key={artwork.slug} onClick={() => openArtwork(artwork)}>
-              <span style={{ "--artwork-ratio": `${artwork.image.width || 4} / ${artwork.image.height || 5}` } as CSSProperties}><Image src={artwork.image.src} alt={artwork.image.alt} fill sizes="(max-width: 767px) 100vw, 34vw" style={{ objectPosition: artwork.image.position }} /></span>
-              <strong>{artwork.title}</strong><small>{artwork.year}</small>
-            </button>
+          {filtered.map((artwork) => (
+            <Link className="archive-grid__card" key={artwork.slug} href={`/${locale}/works/${artwork.slug}`} onNavigate={() => trackEvent("view_artwork", { artwork: artwork.slug, source: mode })}>
+              <span className="archive-grid__mount">
+                <span className="archive-grid__frame">
+                  <Image src={artwork.image.src} alt={artwork.image.alt} fill sizes="(max-width: 767px) 78vw, 38vw" />
+                </span>
+              </span>
+              <span className="archive-grid__caption">
+                <strong>{artwork.title}</strong>
+                <small>{artwork.year}</small>
+                <span>{[artwork.medium, artwork.dimensions].filter(Boolean).join(" · ")}</span>
+              </span>
+            </Link>
           ))}
         </div>
       )}
@@ -122,12 +115,12 @@ export function WorksArchive({ locale, artworks }: { locale: string; artworks: r
         <div className="archive-list-wrap">
           <ol className="archive-list">
             {filtered.map((artwork) => (
-              <li key={artwork.slug} onMouseEnter={() => setPreview(artwork)}>
+              <li key={artwork.slug} onMouseEnter={() => setPreviewSlug(artwork.slug)}>
                 <button onClick={() => openArtwork(artwork)}><strong>{artwork.title}</strong><span>{artwork.year}</span><span>{artwork.medium}</span><span>{artwork.dimensions}</span><i>→</i></button>
               </li>
             ))}
           </ol>
-          <div className="archive-list-preview" style={{ "--artwork-ratio": `${preview.image.width || 4} / ${preview.image.height || 5}` } as CSSProperties}><Image key={preview.slug} src={preview.image.src} alt="" fill sizes="30vw" style={{ objectPosition: preview.image.position }} /></div>
+          {preview && <div className="archive-list-preview" style={{ "--artwork-ratio": `${preview.image.width || 4} / ${preview.image.height || 5}` } as CSSProperties}><Image key={preview.slug} src={preview.image.src} alt="" fill sizes="30vw" style={{ objectPosition: preview.image.position }} /></div>}
         </div>
       )}
       {filtered.length === 0 && <p className="archive-empty">{labels.empty}</p>}

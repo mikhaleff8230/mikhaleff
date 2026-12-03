@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { WorksArchive } from "@/components/artwork/works-archive";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/navigation/site-header";
@@ -17,12 +16,7 @@ export default async function WorksPage({ params }: { params: Promise<{ locale: 
   return (
     <main className="archive-page">
       <SiteHeader locale={locale} />
-      <header className="archive-hero">
-        <div className="archive-hero__art">{page.image && <Image src={page.image.src} alt={page.image.alt} fill priority sizes="70vw" style={{ objectPosition: page.image.position }} />}</div>
-        <div className="archive-hero__veil" />
-        <div className="archive-hero__title"><p className="eyebrow">{page.eyebrow}</p><h1>{page.title}</h1><p>{page.subtitle}</p></div>
-        <div className="archive-hero__aside"><p>{page.note}</p><a className="text-link" href="#works-archive">{page.ctaLabel} <span>→</span></a></div>
-      </header>
+      <header className="works-heading"><h1>{page.title}</h1></header>
       <div id="works-archive"><WorksArchive locale={locale} artworks={artworks} /></div>
       <SiteFooter locale={locale} />
     </main>
