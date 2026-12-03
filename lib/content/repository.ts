@@ -23,7 +23,7 @@ function status(value: string | undefined, locale: string): ArtworkCard["status"
   return (labels[locale as keyof typeof labels] || labels.en)[key] as ArtworkCard["status"];
 }
 
-type RawArtworkSummary = Omit<ArtworkCard, "image" | "primaryImage" | "detailImages" | "textureImages" | "exhibition" | "video" | "status"> & {
+type RawArtworkSummary = Omit<ArtworkCard, "image" | "primaryImage" | "detailImages" | "textureImages" | "interiorImages" | "exhibition" | "video" | "status"> & {
   imageSrc?: string;
   imageAlt?: string;
   imageWidth?: number;
@@ -38,6 +38,7 @@ type RawArtwork = RawArtworkSummary & {
   primaryImageHeight?: number;
   detailImages?: RawSanityImage[];
   textureImages?: RawSanityImage[];
+  interiorImages?: RawSanityImage[];
   exhibition?: Omit<ArtworkExhibition, "image"> & { image?: RawSanityImage };
   video?: Omit<ArtworkVideo, "poster"> & { poster?: RawSanityImage };
 };
@@ -90,6 +91,7 @@ export async function getArtworks(locale: string): Promise<readonly ArtworkCard[
         ),
         detailImages: configuredImages(entry.detailImages),
         textureImages: configuredImages(entry.textureImages),
+        interiorImages: configuredImages(entry.interiorImages),
         exhibition: entry.exhibition ? {
           ...entry.exhibition,
           image: configuredImage(entry.exhibition.image),
@@ -258,6 +260,7 @@ export async function getHomepage(locale: string): Promise<HomepageContent> {
 }
 
 export type SiteSettings = {
+  phone?: string;
   siteTitle: string;
   email: string;
   instagram: string;

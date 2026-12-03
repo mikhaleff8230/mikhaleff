@@ -1,6 +1,7 @@
 const copy = {
   en: {
     nav: ["Works", "Collections", "Exhibitions", "About", "Journal", "Contact"],
+    artworkInquiry: { interiors: "Artwork in interiors", request: "Inquire about this artwork", call: "Call", previousImage: "Previous interior photo", nextImage: "Next interior photo" },
     collections: "Collections", back: "Back", backToCollections: "Back to collections", viewSeries: "View collection", viewCollection: "View collection", featuredCollection: "Featured collection", exploreCollection: "Explore collection", viewExhibition: "View exhibition",
     readArticle: "Read article", selectedWorks: "Selected works", allWorks: "All works",
     artwork: { medium: "Medium", dimensions: "Dimensions", status: "Status", price: "Price", year: "Year", collection: "Collection", about: "About this work", details: "Details", related: "Related works", viewInSpace: "View in space" },
@@ -15,6 +16,7 @@ const copy = {
   },
   ru: {
     nav: ["Картины", "Коллекции", "Выставки", "Об авторе", "Журнал", "Контакты"],
+    artworkInquiry: { interiors: "Картина в интерьере", request: "Оставить заявку", call: "Позвонить", previousImage: "Предыдущее фото интерьера", nextImage: "Следующее фото интерьера" },
     collections: "Коллекции", back: "Назад", backToCollections: "Назад к коллекциям", viewSeries: "Смотреть коллекцию", viewCollection: "Смотреть коллекцию", featuredCollection: "Избранная коллекция", exploreCollection: "Открыть коллекцию", viewExhibition: "Открыть выставку",
     readArticle: "Читать", selectedWorks: "Избранные работы", allWorks: "Все картины",
     artwork: { medium: "Материал", dimensions: "Размеры", status: "Статус", price: "Цена", year: "Год", collection: "Коллекция", about: "О картине", details: "Детали", related: "Похожие картины", viewInSpace: "В интерьере" },
@@ -29,6 +31,7 @@ const copy = {
   },
   zh: {
     nav: ["作品", "收藏", "展览", "关于", "日志", "联系"],
+    artworkInquiry: { interiors: "作品陈设", request: "咨询这件作品", call: "拨打电话", previousImage: "上一张室内照片", nextImage: "下一张室内照片" },
     collections: "收藏", back: "返回", backToCollections: "返回收藏", viewSeries: "查看收藏", viewCollection: "查看收藏", featuredCollection: "精选收藏", exploreCollection: "探索收藏", viewExhibition: "查看展览",
     readArticle: "阅读", selectedWorks: "精选作品", allWorks: "全部作品",
     artwork: { medium: "媒介", dimensions: "尺寸", status: "状态", price: "价格", year: "年份", collection: "收藏系列", about: "作品介绍", details: "细节", related: "相关作品", viewInSpace: "空间预览" },

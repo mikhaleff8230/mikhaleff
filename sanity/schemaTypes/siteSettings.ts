@@ -6,6 +6,7 @@ export const siteSettings = defineType({
     defineField({ name: "siteTitle", type: "string", validation: (rule) => rule.required() }),
     defineField({ name: "siteDescription", type: "localizedText" }),
     defineField({ name: "email", type: "string", validation: (rule) => rule.email() }),
+    defineField({ name: "phone", title: "Public phone number", type: "string", description: "Use international format, including the country code. Shown in artwork inquiries.", validation: (rule) => rule.regex(/^\+[\d ().-]{7,24}$/) }),
     defineField({ name: "instagram", type: "url" }),
     defineField({ name: "telegram", title: "Telegram URL", type: "url" }),
     defineField({ name: "whatsapp", title: "WhatsApp URL", type: "url" }),

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import { trackEvent } from "@/lib/analytics/events";
 import { getInterfaceCopy } from "@/lib/i18n/copy";
@@ -10,6 +10,7 @@ type FormState = "idle" | "sending" | "success" | "error";
 export function ContactForm({ artwork, compact = false, locale = "en", heading }: { artwork?: { slug: string; title: string }; compact?: boolean; locale?: string; heading?: string }) {
   const [state, setState] = useState<FormState>("idle");
   const [message, setMessage] = useState("");
+  const successTitleId = useId();
   const labels = getInterfaceCopy(locale).form;
   const closeSuccess = () => { setState("idle"); setMessage(""); };
 
@@ -37,10 +38,10 @@ export function ContactForm({ artwork, compact = false, locale = "en", heading }
     <p className={`contact-form__status contact-form__status--${state}`} aria-live="polite">{message}</p>
   </form>{state === "success" && (
     <div className="contact-success" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeSuccess(); }}>
-      <section className="contact-success__dialog" role="dialog" aria-modal="true" aria-labelledby="contact-success-title">
+      <section className="contact-success__dialog" role="dialog" aria-modal="true" aria-labelledby={successTitleId}>
         <button className="contact-success__close" type="button" aria-label={labels.close} onClick={closeSuccess}>×</button>
         <p className="eyebrow">/ {labels.sent}</p>
-        <h2 id="contact-success-title">{labels.sent}</h2>
+        <h2 id={successTitleId}>{labels.sent}</h2>
         <p>{labels.sentDetail}</p>
         <button className="contact-success__action" type="button" autoFocus onClick={closeSuccess}>{labels.close}</button>
       </section>

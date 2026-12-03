@@ -62,6 +62,12 @@ export const artworksQuery = defineQuery(`*[_type == "artwork" && hideFromArchiv
     "alt": coalesce(${localized("alt")}, ${localized("^.title")}, "Artwork texture")
   },
   "artistComment": ${localized("artistComment")},
+  "interiorImages": interiorImages[]{
+    "src": asset->url,
+    "width": asset->metadata.dimensions.width,
+    "height": asset->metadata.dimensions.height,
+    "alt": coalesce(${localized("alt")}, ${localized("^.title")})
+  },
   "relatedArtworkSlugs": relatedArtworks[]->slug.current,
   viewInSpaceEnabled,
   "preferredInteriorSceneSlug": preferredInteriorScene->slug.current,
@@ -210,7 +216,7 @@ export const contactPageQuery = defineQuery(`*[_type == "contact"][0] {
   "seoImageSrc": seo.ogImage.asset->url
 }`);
 export const siteSettingsQuery = defineQuery(`*[_type == "siteSettings"][0] {
-  siteTitle, email, instagram, telegram, whatsapp, youtube, facebook,
+  siteTitle, email, phone, instagram, telegram, whatsapp, youtube, facebook,
   "location": ${localized("location")},
   "siteDescription": ${localized("siteDescription")},
   "shareImage": defaultShareImage.asset->url,

@@ -56,6 +56,13 @@
         },
         "optional": true
       },
+      "phone": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
       "instagram": {
         "type": "objectAttribute",
         "value": {

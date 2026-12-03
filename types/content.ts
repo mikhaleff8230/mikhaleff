@@ -46,6 +46,7 @@ export type ArtworkCard = {
   primaryImage?: ImageAsset;
   detailImages?: readonly ImageAsset[];
   textureImages?: readonly ImageAsset[];
+  interiorImages?: readonly ImageAsset[];
   artistComment?: string;
   relatedArtworkSlugs?: readonly string[];
   exhibition?: ArtworkExhibition;
