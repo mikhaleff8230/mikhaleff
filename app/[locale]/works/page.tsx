@@ -16,7 +16,7 @@ export default async function WorksPage({ params }: { params: Promise<{ locale: 
   return (
     <main className="archive-page">
       <SiteHeader locale={locale} />
-      <header className="works-heading"><h1>{page.title}</h1></header>
+      <h1 className="sr-only">{page.title}</h1>
       <div id="works-archive"><WorksArchive locale={locale} artworks={artworks} /></div>
       <SiteFooter locale={locale} />
     </main>

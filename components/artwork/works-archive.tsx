@@ -29,10 +29,11 @@ export function WorksArchive({ locale, artworks }: { locale: string; artworks: r
   const cursorRef = useRef<HTMLSpanElement>(null);
   const router = useRouter();
   const years = [...new Set(artworks.map((artwork) => artwork.year))].sort().reverse();
-  const mediums = [...new Set(artworks.map((artwork) => artwork.medium))].sort();
+  const mediums = [...new Set(artworks.map((artwork) => artwork.medium).filter(Boolean))].sort((a, b) => a.localeCompare(b, locale));
   const filtered = artworks.filter((artwork) => (year === "all" || artwork.year === year) && (medium === "all" || artwork.medium === medium) && (!availableOnly || artwork.availability === "available"));
   const exhibitionWorks = availableOnly ? filtered : filtered.filter((artwork) => artwork.exhibitionFeatured);
   const preview = filtered.find((artwork) => artwork.slug === previewSlug) ?? filtered[0];
+  const filterCount = Number(year !== "all") + Number(medium !== "all") + Number(availableOnly);
 
   useEffect(() => {
     if (mode !== "exhibition" || !stageRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -65,14 +66,42 @@ export function WorksArchive({ locale, artworks }: { locale: string; artworks: r
   return (
     <section className="works-archive">
       <div className="works-toolbar" role="group" aria-label="Artwork display mode">
-        <div className="works-filters" aria-label="Filter artworks">
-          <button type="button" aria-pressed={year === "all" && medium === "all" && !availableOnly} onClick={() => { setYear("all"); setMedium("all"); setAvailableOnly(false); trackEvent("filter_works", { filter: "all" }); }}>{labels.all}</button>
-          <span className="works-filters__group">{years.map((item) => <button type="button" aria-pressed={year === item} onClick={() => { setYear(item); setMedium("all"); trackEvent("filter_works", { year: item }); }} key={item}>{item}</button>)}</span>
-          <i aria-hidden="true" />
-          <span className="works-filters__group">{mediums.map((item) => <button type="button" aria-pressed={medium === item} onClick={() => { setMedium(item); setYear("all"); trackEvent("filter_works", { medium: item }); }} key={item}>{item}</button>)}</span>
-          <i aria-hidden="true" />
-          <button type="button" aria-pressed={availableOnly} onClick={() => { setAvailableOnly((value) => !value); trackEvent("filter_works", { availability: availableOnly ? "all" : "available" }); }}>{labels.available}</button>
-        </div>
+        <details className="works-filter">
+          <summary>{labels.filters}{filterCount > 0 && ` (${filterCount})`}</summary>
+          <div className="works-filter__fields">
+            <label>{getInterfaceCopy(locale).artwork.year}
+              <select value={year} onChange={(event) => {
+                setYear(event.target.value);
+                trackEvent("filter_works", { year: event.target.value });
+              }}>
+                <option value="all">{labels.all}</option>
+                {years.map((item) => <option key={item}>{item}</option>)}
+              </select>
+            </label>
+            <label>{labels.technique}
+              <select value={medium} onChange={(event) => {
+                setMedium(event.target.value);
+                trackEvent("filter_works", { medium: event.target.value });
+              }}>
+                <option value="all">{labels.all}</option>
+                {mediums.map((item) => <option key={item}>{item}</option>)}
+              </select>
+            </label>
+            <label className="works-filter__available">
+              <input type="checkbox" checked={availableOnly} onChange={(event) => {
+                setAvailableOnly(event.target.checked);
+                trackEvent("filter_works", { availability: event.target.checked ? "available" : "all" });
+              }} />
+              {labels.available}
+            </label>
+            {filterCount > 0 && <button className="works-filter__reset" type="button" onClick={() => {
+              setYear("all");
+              setMedium("all");
+              setAvailableOnly(false);
+              trackEvent("filter_works", { filter: "all" });
+            }}>{labels.resetFilters}</button>}
+          </div>
+        </details>
         <div className="works-modes">{(["grid", "list", "exhibition"] as const).map((item) => <button key={item} onClick={() => setMode(item)} aria-pressed={mode === item}>{labels[item]}</button>)}</div>
       </div>
 
@@ -123,7 +152,7 @@ export function WorksArchive({ locale, artworks }: { locale: string; artworks: r
           {preview && <div className="archive-list-preview" style={{ "--artwork-ratio": `${preview.image.width || 4} / ${preview.image.height || 5}` } as CSSProperties}><Image key={preview.slug} src={preview.image.src} alt="" fill sizes="30vw" style={{ objectPosition: preview.image.position }} /></div>}
         </div>
       )}
-      {filtered.length === 0 && <p className="archive-empty">{labels.empty}</p>}
+      {(mode === "exhibition" ? exhibitionWorks : filtered).length === 0 && <p className="archive-empty">{labels.empty}</p>}
     </section>
   );
 }

@@ -215,12 +215,14 @@ export const contactPageQuery = defineQuery(`*[_type == "contact"][0] {
   "seoDescription": ${localized("seo.description")},
   "seoImageSrc": seo.ogImage.asset->url
 }`);
-export const siteSettingsQuery = defineQuery(`*[_type == "siteSettings"][0] {
+export const siteSettingsQuery = defineQuery(`coalesce(*[_id == "siteSettings" && _type == "siteSettings"][0], *[_type == "siteSettings"][0]) {
   siteTitle, email, phone, instagram, telegram, whatsapp, youtube, facebook,
+  headerLogoMode, headerLogoText,
+  "headerLogoSrc": headerLogoImage.asset->url,
   "location": ${localized("location")},
   "siteDescription": ${localized("siteDescription")},
   "shareImage": defaultShareImage.asset->url,
-  "navigation": navigationLabels[]{key, "label": select($locale == "ru" => label.ru, $locale == "zh" => label.zh, label.en)}
+  "navigation": navigationLabels[]{key, hidden, "label": select($locale == "ru" => label.ru, $locale == "zh" => label.zh, label.en)}
 }`);
 
 export const localizedHomepageQuery = defineQuery(`*[_type == "homepage"][0] {

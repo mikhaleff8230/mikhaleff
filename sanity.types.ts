@@ -15,6 +15,13 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
 export type SiteSettings = {
   _id: string;
   _type: "siteSettings";
@@ -22,6 +29,15 @@ export type SiteSettings = {
   _updatedAt: string;
   _rev: string;
   siteTitle: string;
+  headerLogoMode?: "text" | "image";
+  headerLogoText?: string;
+  headerLogoImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
   siteDescription?: LocalizedText;
   email?: string;
   phone?: string;
@@ -33,9 +49,10 @@ export type SiteSettings = {
   location?: LocalizedString;
   defaultShareImage?: ImageWithMetadata;
   navigationLabels?: Array<{
-    key?:
+    key:
       "works" | "collections" | "exhibitions" | "about" | "journal" | "contact";
     label?: LocalizedString;
+    hidden?: boolean;
     _type: "navigationLabel";
     _key: string;
   }>;
@@ -58,13 +75,6 @@ export type LocalizedString = {
   zh?: string;
 };
 
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-};
-
 export type ImageWithMetadata = {
   _type: "imageWithMetadata";
   asset?: SanityImageAssetReference;
@@ -81,6 +91,22 @@ export type LocalizedText = {
   en?: string;
   ru?: string;
   zh?: string;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x: number;
+  y: number;
+  height: number;
+  width: number;
 };
 
 export type ArchivePages = {
@@ -636,22 +662,6 @@ export type Series = {
   seo?: SeoFields;
 };
 
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x: number;
-  y: number;
-  height: number;
-  width: number;
-};
-
 export type SanityImagePaletteSwatch = {
   _type: "sanity.imagePaletteSwatch";
   background?: string;
@@ -750,12 +760,14 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | SanityImageAssetReference
   | SiteSettings
   | SeoFields
   | LocalizedString
-  | SanityImageAssetReference
   | ImageWithMetadata
   | LocalizedText
+  | SanityImageCrop
+  | SanityImageHotspot
   | ArchivePages
   | ArchivePageSettings
   | ArtworkReference
@@ -778,8 +790,6 @@ export type AllSanitySchemaTypes =
   | HomepageSection
   | Exhibition
   | Series
-  | SanityImageCrop
-  | SanityImageHotspot
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -1127,7 +1137,7 @@ export type ContactPageQueryResult = {
 
 // Source: lib/sanity/queries.ts
 // Variable: siteSettingsQuery
-// Query: *[_type == "siteSettings"][0] {  siteTitle, email, phone, instagram, telegram, whatsapp, youtube, facebook,  "location": coalesce(  select($locale == "ru" => location.ru, $locale == "zh" => location.zh, location.en),  location.en, location.ru, location.zh),  "siteDescription": coalesce(  select($locale == "ru" => siteDescription.ru, $locale == "zh" => siteDescription.zh, siteDescription.en),  siteDescription.en, siteDescription.ru, siteDescription.zh),  "shareImage": defaultShareImage.asset->url,  "navigation": navigationLabels[]{key, "label": select($locale == "ru" => label.ru, $locale == "zh" => label.zh, label.en)}}
+// Query: coalesce(*[_id == "siteSettings" && _type == "siteSettings"][0], *[_type == "siteSettings"][0]) {  siteTitle, email, phone, instagram, telegram, whatsapp, youtube, facebook,  headerLogoMode, headerLogoText,  "headerLogoSrc": headerLogoImage.asset->url,  "location": coalesce(  select($locale == "ru" => location.ru, $locale == "zh" => location.zh, location.en),  location.en, location.ru, location.zh),  "siteDescription": coalesce(  select($locale == "ru" => siteDescription.ru, $locale == "zh" => siteDescription.zh, siteDescription.en),  siteDescription.en, siteDescription.ru, siteDescription.zh),  "shareImage": defaultShareImage.asset->url,  "navigation": navigationLabels[]{key, hidden, "label": select($locale == "ru" => label.ru, $locale == "zh" => label.zh, label.en)}}
 export type SiteSettingsQueryResult = {
   siteTitle: string;
   email: string | null;
@@ -1137,18 +1147,16 @@ export type SiteSettingsQueryResult = {
   whatsapp: string | null;
   youtube: string | null;
   facebook: string | null;
+  headerLogoMode: "image" | "text" | null;
+  headerLogoText: string | null;
+  headerLogoSrc: string | null;
   location: string | null;
   siteDescription: string | null;
   shareImage: string | null;
   navigation: Array<{
     key:
-      | "about"
-      | "collections"
-      | "contact"
-      | "exhibitions"
-      | "journal"
-      | "works"
-      | null;
+      "about" | "collections" | "contact" | "exhibitions" | "journal" | "works";
+    hidden: boolean | null;
     label: string | null;
   }> | null;
 } | null;

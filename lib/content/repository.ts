@@ -260,6 +260,9 @@ export async function getHomepage(locale: string): Promise<HomepageContent> {
 }
 
 export type SiteSettings = {
+  headerLogoMode?: "text" | "image";
+  headerLogoText?: string;
+  headerLogoSrc?: string;
   phone?: string;
   siteTitle: string;
   email: string;
@@ -271,16 +274,16 @@ export type SiteSettings = {
   location: string;
   siteDescription?: string;
   shareImage?: string;
-  navigation: readonly { key: string; label: string }[];
+  navigation?: readonly { key: string; label?: string; hidden?: boolean }[] | null;
 };
 
-const fallbackSettings: SiteSettings = { siteTitle: "MIKHALEFF", email: "hello@mikhaleff.art", instagram: "https://instagram.com", telegram: "", whatsapp: "", youtube: "", facebook: "", location: "Europe", navigation: [] };
+const fallbackSettings: SiteSettings = { siteTitle: "MIKHALEFF", email: "hello@mikhaleff.art", instagram: "https://instagram.com", telegram: "", whatsapp: "", youtube: "", facebook: "", location: "Europe" };
 
 export async function getSiteSettings(locale: string): Promise<SiteSettings> {
   if (!sanityConfigured) return fallbackSettings;
   try {
     const settings = await sanityClient.fetch<SiteSettingsQueryResult>(siteSettingsQuery, { locale }, siteSettingsFetchOptions) as unknown as Partial<SiteSettings> | null;
-    return settings ? { ...fallbackSettings, ...settings, navigation: settings.navigation || [] } : fallbackSettings;
+    return settings ? { ...fallbackSettings, ...settings } : fallbackSettings;
   } catch { return fallbackSettings; }
 }
 
