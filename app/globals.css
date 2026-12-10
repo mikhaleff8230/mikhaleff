@@ -196,7 +196,7 @@ main > .site-header { position: fixed; z-index: 20; inset: 0 0 auto; display: gr
 .hero__content { position: relative; z-index: 2; min-height: calc(100svh - var(--site-header-height)); padding: clamp(4rem, 10vh, 8rem) clamp(1.25rem, 5.2vw, 6.5rem) clamp(2rem, 5vw, 5.5rem); }
 .hero__introduction { grid-column: 1 / span 5; align-self: center; }
 .eyebrow { margin: 0 0 1.5rem; font-size: clamp(0.625rem, 0.66vw, 0.75rem); font-weight: 500; line-height: 1.5; }
-.display-title { margin: 0; color: var(--color-fg-strong); font-family: var(--font-display); font-size: clamp(3.75rem, 7.2vw, 8.9rem); font-weight: 400; line-height: 0.82; letter-spacing: -0.045em; text-transform: uppercase; }
+.display-title { margin: 0; color: var(--color-fg-strong); font-family: var(--font-display); font-size: clamp(2.8125rem, 5.4vw, 6.675rem); font-weight: 400; line-height: 0.82; letter-spacing: -0.045em; text-transform: uppercase; }
 .display-title span { display: block; }
 .short-rule { display: block; width: 2.8rem; height: 1px; margin: clamp(1.75rem, 4vh, 3rem) 0; background: var(--color-fg); }
 .hero__subtitle { max-width: 17rem; margin: 0; white-space: pre-line; font-size: clamp(0.68rem, 0.8vw, 0.9rem); line-height: 1.75; }
@@ -862,7 +862,7 @@ main > .site-header { position: fixed; z-index: 20; inset: 0 0 auto; display: gr
   .hero__image { object-position: 54% 50%; }
   .hero__content { padding: 3rem 1.15rem 1.8rem; }
   .hero__introduction { grid-column: 1 / -1; align-self: center; }
-  .display-title { font-size: clamp(3.35rem, 16vw, 5.5rem); line-height: 0.86; }
+  .display-title { font-size: clamp(2.5125rem, 12vw, 4.125rem); line-height: 0.86; }
   .hero__caption { grid-column: 3 / -1; margin: 0; font-size: 0.55rem; }
   .hero__scroll { grid-column: 1 / span 1; }
   .statement { grid-template-columns: 1fr; }
