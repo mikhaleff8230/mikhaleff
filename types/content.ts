@@ -119,6 +119,7 @@ export type HomepageContent = {
   };
   statement: { eyebrow: string; quote: string; linkLabel: string; image: ImageAsset };
   film: ArtworkVideo & { enabled: boolean; linkLabel: string };
+  studioFeature?: { title?: string; description?: string; linkLabel?: string; src?: string; poster?: ImageAsset };
   selectedWorks: { eyebrow: string; linkLabel: string; note: string; items: readonly ArtworkCard[] };
   featuredSeries: {
     eyebrow: string; title: string; years: string; description: string;

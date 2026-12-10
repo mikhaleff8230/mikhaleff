@@ -69,37 +69,28 @@ export function WorksArchive({ locale, artworks }: { locale: string; artworks: r
         <details className="works-filter">
           <summary>{labels.filters}{filterCount > 0 && ` (${filterCount})`}</summary>
           <div className="works-filter__fields">
-            <label>{getInterfaceCopy(locale).artwork.year}
-              <select value={year} onChange={(event) => {
-                setYear(event.target.value);
-                trackEvent("filter_works", { year: event.target.value });
-              }}>
-                <option value="all">{labels.all}</option>
-                {years.map((item) => <option key={item}>{item}</option>)}
-              </select>
-            </label>
-            <label>{labels.technique}
-              <select value={medium} onChange={(event) => {
-                setMedium(event.target.value);
-                trackEvent("filter_works", { medium: event.target.value });
-              }}>
-                <option value="all">{labels.all}</option>
-                {mediums.map((item) => <option key={item}>{item}</option>)}
-              </select>
-            </label>
-            <label className="works-filter__available">
-              <input type="checkbox" checked={availableOnly} onChange={(event) => {
-                setAvailableOnly(event.target.checked);
-                trackEvent("filter_works", { availability: event.target.checked ? "available" : "all" });
-              }} />
-              {labels.available}
-            </label>
-            {filterCount > 0 && <button className="works-filter__reset" type="button" onClick={() => {
+            <button type="button" aria-pressed={filterCount === 0} onClick={() => {
               setYear("all");
               setMedium("all");
               setAvailableOnly(false);
               trackEvent("filter_works", { filter: "all" });
-            }}>{labels.resetFilters}</button>}
+            }}>{labels.all}</button>
+            <span className="works-filter__group" role="group" aria-label={getInterfaceCopy(locale).artwork.year}>
+              {years.map((item) => <button key={item} type="button" aria-pressed={year === item} onClick={() => {
+                setYear(year === item ? "all" : item);
+                trackEvent("filter_works", { year: year === item ? "all" : item });
+              }}>{item}</button>)}
+            </span>
+            <span className="works-filter__group" role="group" aria-label={labels.technique}>
+              {mediums.map((item) => <button key={item} type="button" aria-pressed={medium === item} onClick={() => {
+                setMedium(medium === item ? "all" : item);
+                trackEvent("filter_works", { medium: medium === item ? "all" : item });
+              }}>{item}</button>)}
+            </span>
+            <button className="works-filter__availability" type="button" aria-pressed={availableOnly} onClick={() => {
+              setAvailableOnly(!availableOnly);
+              trackEvent("filter_works", { availability: availableOnly ? "all" : "available" });
+            }}>{labels.available}</button>
           </div>
         </details>
         <div className="works-modes">{(["grid", "list", "exhibition"] as const).map((item) => <button key={item} onClick={() => setMode(item)} aria-pressed={mode === item}>{labels[item]}</button>)}</div>

@@ -22,6 +22,18 @@ export const homepage = defineType({
     defineField({ name: "filmTitle", title: "Title", type: "localizedString", group: "film" }),
     defineField({ name: "filmCaption", title: "Caption", type: "localizedText", group: "film" }),
     defineField({ name: "filmLinkLabel", title: "Link label", type: "localizedString", group: "film" }),
+    defineField({
+      name: "studioFeature", title: "Studio video and text", type: "object", group: "film",
+      description: "The two-column section below Selected works. Its video is separate from the opening film.",
+      fields: [
+        defineField({ name: "title", type: "localizedString" }),
+        defineField({ name: "description", type: "localizedText" }),
+        defineField({ name: "linkLabel", title: "About the artist button", type: "localizedString" }),
+        defineField({ name: "poster", type: "imageWithMetadata" }),
+        defineField({ name: "video", type: "file", options: { accept: "video/mp4,video/webm" } }),
+        defineField({ name: "videoUrl", title: "Direct MP4/WebM URL", type: "url" }),
+      ],
+    }),
     defineField({ name: "selectedWorksEyebrow", type: "localizedString", group: "content" }),
     defineField({ name: "selectedWorksLinkLabel", type: "localizedString", group: "content" }),
     defineField({ name: "selectedWorksNote", type: "localizedText", group: "content" }),

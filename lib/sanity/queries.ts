@@ -248,6 +248,16 @@ export const localizedHomepageQuery = defineQuery(`*[_type == "homepage"][0] {
   "filmTitle": ${localized("filmTitle")},
   "filmCaption": ${localized("filmCaption")},
   "filmLinkLabel": ${localized("filmLinkLabel")},
+  studioFeature {
+    "title": ${localized("title")},
+    "description": ${localized("description")},
+    "linkLabel": ${localized("linkLabel")},
+    "src": coalesce(video.asset->url, videoUrl),
+    "poster": poster {
+      "src": asset->url,
+      "alt": ${localized("alt")}
+    }
+  },
   "selectedWorksEyebrow": ${localized("selectedWorksEyebrow")},
   "selectedWorksLinkLabel": ${localized("selectedWorksLinkLabel")},
   "selectedWorksNote": ${localized("selectedWorksNote")},
