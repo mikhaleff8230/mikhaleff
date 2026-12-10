@@ -12,7 +12,12 @@ const menuLabels = {
 
 type MenuItem = readonly [label: string, href: string];
 
-export function MobileMenu({ locale, items }: { locale: string; items: readonly MenuItem[] }) {
+export function MobileMenu({ locale, items, email, country }: {
+  locale: string;
+  items: readonly MenuItem[];
+  email: string;
+  country: string;
+}) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -56,8 +61,8 @@ export function MobileMenu({ locale, items }: { locale: string; items: readonly 
             ))}
           </nav>
           <div className="menu-overlay__meta">
-            <a href="mailto:hello@mikhaleff.art">hello@mikhaleff.art</a>
-            <span>Europe</span>
+            <a href={`mailto:${email}`}>{email}</a>
+            <span>{country}</span>
           </div>
         </div>
       </div>

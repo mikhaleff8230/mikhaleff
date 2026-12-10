@@ -34,6 +34,8 @@ export async function SiteHeader({ locale }: { locale: string }) {
     return hidden ? [] : [[label?.trim() || labels[index], href] as const];
   });
   const logoText = settings.headerLogoText?.trim() || "ALEXANDER\nMIKHALEFF";
+  const menuEmail = settings.email?.trim() || "art@mikhaleff.art";
+  const menuCountry = settings.location?.split("/", 1)[0].trim() || "Russia";
   return (
     <header className="site-header">
       <Link className="wordmark header-wordmark" href={`/${locale}`}>
@@ -52,7 +54,7 @@ export async function SiteHeader({ locale }: { locale: string }) {
         </nav>
         <ThemeToggle />
         <HeaderContactMenu contact={{ telegram: settings.telegram, whatsapp: settings.whatsapp, maxUrl: settings.maxUrl, wechatUrl: settings.wechatUrl }} />
-        <MobileMenu locale={locale} items={items} />
+        <MobileMenu locale={locale} items={items} email={menuEmail} country={menuCountry} />
       </div>
     </header>
   );

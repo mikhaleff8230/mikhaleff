@@ -3,10 +3,10 @@
 import gsap from "gsap";
 import Image from "next/image";
 import { useRef } from "react";
-import type { PointerEvent, ReactNode } from "react";
+import type { PointerEvent } from "react";
 import type { HomepageContent } from "@/types/content";
 
-export function HeroExperience({ hero, header }: { hero: HomepageContent["hero"]; header: ReactNode }) {
+export function HeroExperience({ hero }: { hero: HomepageContent["hero"] }) {
   const imageRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
   const parallax = (event: PointerEvent<HTMLElement>) => {
@@ -22,7 +22,6 @@ export function HeroExperience({ hero, header }: { hero: HomepageContent["hero"]
         <Image src={hero.image.src} alt="" fill priority loading="eager" sizes="100vw" className="hero__image" style={{ objectPosition: hero.image.position }} />
         <div className="hero__veil" />
       </div>
-      {header}
       <div className="hero__content site-grid">
         <div className="hero__introduction" ref={copyRef}>
           <p className="eyebrow">{hero.eyebrow}</p>
