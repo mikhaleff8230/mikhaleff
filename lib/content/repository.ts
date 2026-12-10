@@ -270,6 +270,8 @@ export type SiteSettings = {
   instagram: string;
   telegram?: string;
   whatsapp?: string;
+  maxUrl?: string;
+  wechatUrl?: string;
   youtube?: string;
   facebook?: string;
   location: string;

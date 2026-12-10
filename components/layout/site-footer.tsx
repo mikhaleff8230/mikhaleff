@@ -23,6 +23,8 @@ export async function SiteFooter({ locale }: { locale: string }) {
         <p className="footer-label">{labels.direct}</p>
         <EditorialLink href={settings.telegram} label="Telegram" icon={Send} direct />
         <EditorialLink href={settings.whatsapp} label="WhatsApp" icon={MessageCircle} direct />
+        {settings.maxUrl && <EditorialLink href={settings.maxUrl} label="MAX" icon={MessageCircle} direct />}
+        {settings.wechatUrl && <EditorialLink href={settings.wechatUrl} label="WeChat" icon={MessageCircle} direct />}
         <small>{labels.response}</small>
       </div>
 

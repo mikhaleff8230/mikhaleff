@@ -6,6 +6,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 type DirectContact = {
   telegram?: string;
   whatsapp?: string;
+  maxUrl?: string;
+  wechatUrl?: string;
 };
 
 export function HeaderContactMenu({ contact }: { contact: DirectContact }) {
@@ -66,6 +68,8 @@ export function HeaderContactMenu({ contact }: { contact: DirectContact }) {
         <div className="header-contact__links">
           {contactRow("Telegram", contact.telegram, <Send aria-hidden="true" />)}
           {contactRow("WhatsApp", contact.whatsapp, <MessageCircle aria-hidden="true" />)}
+          {contact.maxUrl && contactRow("MAX", contact.maxUrl, <MessageCircle aria-hidden="true" />)}
+          {contact.wechatUrl && contactRow("WeChat", contact.wechatUrl, <MessageCircle aria-hidden="true" />)}
         </div>
         <small>Response within 24 hours</small>
       </div>

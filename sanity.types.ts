@@ -44,6 +44,8 @@ export type SiteSettings = {
   instagram?: string;
   telegram?: string;
   whatsapp?: string;
+  maxUrl?: string;
+  wechatUrl?: string;
   youtube?: string;
   facebook?: string;
   location?: LocalizedString;
@@ -1149,7 +1151,7 @@ export type ContactPageQueryResult = {
 
 // Source: lib/sanity/queries.ts
 // Variable: siteSettingsQuery
-// Query: coalesce(*[_id == "siteSettings" && _type == "siteSettings"][0], *[_type == "siteSettings"][0]) {  siteTitle, email, phone, instagram, telegram, whatsapp, youtube, facebook,  headerLogoMode, headerLogoText,  "headerLogoSrc": headerLogoImage.asset->url,  "location": coalesce(  select($locale == "ru" => location.ru, $locale == "zh" => location.zh, location.en),  location.en, location.ru, location.zh),  "siteDescription": coalesce(  select($locale == "ru" => siteDescription.ru, $locale == "zh" => siteDescription.zh, siteDescription.en),  siteDescription.en, siteDescription.ru, siteDescription.zh),  "shareImage": defaultShareImage.asset->url,  "navigation": navigationLabels[]{key, hidden, "label": select($locale == "ru" => label.ru, $locale == "zh" => label.zh, label.en)}}
+// Query: coalesce(*[_id == "siteSettings" && _type == "siteSettings"][0], *[_type == "siteSettings"][0]) {  siteTitle, email, phone, instagram, telegram, whatsapp, maxUrl, wechatUrl, youtube, facebook,  headerLogoMode, headerLogoText,  "headerLogoSrc": headerLogoImage.asset->url,  "location": coalesce(  select($locale == "ru" => location.ru, $locale == "zh" => location.zh, location.en),  location.en, location.ru, location.zh),  "siteDescription": coalesce(  select($locale == "ru" => siteDescription.ru, $locale == "zh" => siteDescription.zh, siteDescription.en),  siteDescription.en, siteDescription.ru, siteDescription.zh),  "shareImage": defaultShareImage.asset->url,  "navigation": navigationLabels[]{key, hidden, "label": select($locale == "ru" => label.ru, $locale == "zh" => label.zh, label.en)}}
 export type SiteSettingsQueryResult = {
   siteTitle: string;
   email: string | null;
@@ -1157,6 +1159,8 @@ export type SiteSettingsQueryResult = {
   instagram: string | null;
   telegram: string | null;
   whatsapp: string | null;
+  maxUrl: string | null;
+  wechatUrl: string | null;
   youtube: string | null;
   facebook: string | null;
   headerLogoMode: "image" | "text" | null;

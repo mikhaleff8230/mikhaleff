@@ -216,7 +216,7 @@ export const contactPageQuery = defineQuery(`*[_type == "contact"][0] {
   "seoImageSrc": seo.ogImage.asset->url
 }`);
 export const siteSettingsQuery = defineQuery(`coalesce(*[_id == "siteSettings" && _type == "siteSettings"][0], *[_type == "siteSettings"][0]) {
-  siteTitle, email, phone, instagram, telegram, whatsapp, youtube, facebook,
+  siteTitle, email, phone, instagram, telegram, whatsapp, maxUrl, wechatUrl, youtube, facebook,
   headerLogoMode, headerLogoText,
   "headerLogoSrc": headerLogoImage.asset->url,
   "location": ${localized("location")},

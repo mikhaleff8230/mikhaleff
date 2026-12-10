@@ -109,6 +109,8 @@ export default async function ArtworkPage({ params }: { params: Promise<{ locale
             {phone && <a className="text-link" href={`tel:${phone}`}>{inquiryLabels.call}</a>}
             {settings.instagram && <a className="text-link" href={settings.instagram}>Instagram</a>}
             {settings.whatsapp && <a className="text-link" href={settings.whatsapp}>WhatsApp</a>}
+            {settings.maxUrl && <a className="text-link" href={settings.maxUrl}>MAX</a>}
+            {settings.wechatUrl && <a className="text-link" href={settings.wechatUrl}>WeChat</a>}
             {settings.email && <a className="text-link" href={`mailto:${settings.email}`}>{settings.email}</a>}
           </div>
         </div>

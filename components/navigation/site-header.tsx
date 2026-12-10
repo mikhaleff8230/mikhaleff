@@ -51,7 +51,7 @@ export async function SiteHeader({ locale }: { locale: string }) {
           <LanguageLinks locale={locale} languages={languages} />
         </nav>
         <ThemeToggle />
-        <HeaderContactMenu contact={{ telegram: settings.telegram, whatsapp: settings.whatsapp }} />
+        <HeaderContactMenu contact={{ telegram: settings.telegram, whatsapp: settings.whatsapp, maxUrl: settings.maxUrl, wechatUrl: settings.wechatUrl }} />
         <MobileMenu locale={locale} items={items} />
       </div>
     </header>

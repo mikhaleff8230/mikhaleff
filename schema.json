@@ -185,6 +185,20 @@
         },
         "optional": true
       },
+      "maxUrl": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "wechatUrl": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
       "youtube": {
         "type": "objectAttribute",
         "value": {

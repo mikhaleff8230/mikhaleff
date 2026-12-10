@@ -13,6 +13,8 @@ export const siteSettings = defineType({
     defineField({ name: "instagram", type: "url" }),
     defineField({ name: "telegram", title: "Telegram URL", type: "url" }),
     defineField({ name: "whatsapp", title: "WhatsApp URL", type: "url" }),
+    defineField({ name: "maxUrl", title: "MAX contact link", type: "url", validation: (rule) => rule.uri({ scheme: ["https"] }) }),
+    defineField({ name: "wechatUrl", title: "WeChat contact link", type: "url", validation: (rule) => rule.uri({ scheme: ["https"] }) }),
     defineField({ name: "youtube", title: "YouTube URL", type: "url" }),
     defineField({ name: "facebook", title: "Facebook URL", type: "url" }),
     defineField({ name: "location", title: "Footer location / country", type: "localizedString", description: "Single global location shown in the footer for every language." }),
