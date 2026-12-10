@@ -8,18 +8,17 @@ const studioCopy = {
   zh: { title: "走进工作室", description: "近距离了解绘画过程，从最初的色层到完成作品。", link: "关于艺术家" },
 };
 
-function FilmMedia({ src, poster, alt, label, priority = false }: { src?: string; poster: string; alt: string; label: string; priority?: boolean }) {
+function FilmMedia({ src, poster, alt, label }: { src?: string; poster: string; alt: string; label: string }) {
   return <div className="home-film-media">
-    {src ? <video src={src} poster={poster} controls playsInline preload={priority ? "metadata" : "none"} aria-label={label} />
-      : <Image src={poster} alt={alt} fill priority={priority} sizes={priority ? "100vw" : "(max-width: 767px) 100vw, 55vw"} />}
+    {src ? <video src={src} poster={poster} controls playsInline preload="none" aria-label={label} />
+      : <Image src={poster} alt={alt} fill sizes="100vw" />}
   </div>;
 }
 
-export function HomeFilm({ content, artist }: { content: HomepageContent["film"]; artist: string }) {
+export function HomeFilm({ content }: { content: HomepageContent["film"] }) {
   return (
     <section className="home-film">
-      <h1 className="sr-only">{artist}</h1>
-      <FilmMedia src={content.src} poster={content.poster.src} alt={content.poster.alt} label={content.title || artist} priority />
+      <FilmMedia src={content.src} poster={content.poster.src} alt={content.poster.alt} label={content.title || content.poster.alt} />
       <div className="home-film__caption">
         {content.eyebrow && <p className="eyebrow">{content.eyebrow}</p>}
         {content.title && <h2>{content.title}</h2>}

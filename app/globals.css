@@ -469,7 +469,6 @@ button { font: inherit; }
 .artwork-video { position: relative; isolation: isolate; width: 100%; min-height: 0; aspect-ratio: var(--video-ratio, 16 / 9); overflow: hidden; background: var(--color-bg-soft); color: var(--color-video-text); }
 .artwork-video--artwork { width: min(100%, 76rem); margin-inline: auto; aspect-ratio: 16 / 9; }
 .home-page { background: var(--color-bg); color: var(--color-fg); }
-.home-page > .site-header { position: relative; }
 .home-film, .home-studio { width: min(100%, 94rem); margin-inline: auto; padding: clamp(1rem, 2.5vw, 2.5rem) clamp(1.25rem, 4vw, 4.5rem); }
 .home-film-media { position: relative; aspect-ratio: 16 / 9; background: var(--color-bg-soft); overflow: hidden; }
 .home-film > .home-film-media { max-height: 82svh; }
