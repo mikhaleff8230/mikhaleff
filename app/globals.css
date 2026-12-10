@@ -98,10 +98,10 @@
   --color-error: #9f3d24;
   --color-native-option-bg: #fff;
   --color-native-option-fg: #171714;
-  --color-contact-surface: #10100f;
-  --color-contact-text: #f3eee4;
-  --color-contact-muted: #a8a297;
-  --color-contact-line: rgb(243 238 228 / 24%);
+  --color-contact-surface: #fff;
+  --color-contact-text: #171714;
+  --color-contact-muted: #626262;
+  --color-contact-line: rgb(0 0 0 / 18%);
   --veil-featured: linear-gradient(90deg, rgb(242 237 227 / 88%) 0%, rgb(242 237 227 / 52%) 44%, rgb(242 237 227 / 8%) 78%);
   --veil-contact: linear-gradient(90deg, rgb(242 237 227 / 76%), rgb(242 237 227 / 92%));
   --veil-detail: linear-gradient(90deg, rgb(242 237 227 / 84%), rgb(242 237 227 / 10%) 72%), linear-gradient(180deg, rgb(242 237 227 / 24%), rgb(242 237 227 / 68%));
