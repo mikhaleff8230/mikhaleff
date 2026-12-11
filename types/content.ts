@@ -82,6 +82,8 @@ export type SeriesEntry = {
   seoTitle?: string; seoDescription?: string; seoImageSrc?: string;
 };
 
+export type ExhibitionPhoto = ImageAsset & { caption?: string; photographer?: string };
+
 export type ExhibitionEntry = {
   slug: string;
   title: string;
@@ -94,6 +96,8 @@ export type ExhibitionEntry = {
   introduction: string;
   description: string;
   image: ImageAsset;
+  photos?: readonly ExhibitionPhoto[];
+  showArtworks?: boolean;
   artworkSlugs: readonly string[];
   seoTitle?: string; seoDescription?: string; seoImageSrc?: string;
 };

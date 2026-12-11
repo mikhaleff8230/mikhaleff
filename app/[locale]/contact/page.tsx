@@ -27,7 +27,16 @@ export default async function ContactPage({ params, searchParams }: { params: Pr
     <SiteHeader locale={locale} />
     <section className="contact-layout">
       <div className="contact-layout__art"><Image src={content.image.src} alt={content.image.alt} fill priority sizes="50vw" style={{ objectFit: "contain" }} /><div><p className="eyebrow">{content.eyebrow}</p><h1>{content.displayTitle.split("\n").map((line) => <span key={line}>{line}<br /></span>)}</h1></div></div>
-      <div className="contact-layout__form"><ContactForm locale={locale} heading={content.heading} artwork={selectedArtwork ? { slug: selectedArtwork.slug, title: selectedArtwork.title } : undefined} /><p className="contact-layout__intro">{content.introduction}</p><aside><div><span>{labels.form.email}</span><a href={`mailto:${settings.email}`}>{settings.email}</a></div><div><span>Instagram</span><a href={settings.instagram} rel="noreferrer">Instagram</a></div><div><span>{labels.exhibition.location}</span><p>{settings.location}</p></div></aside></div>
+      <div className="contact-layout__form">
+        <ContactForm locale={locale} heading={content.heading} artwork={selectedArtwork ? { slug: selectedArtwork.slug, title: selectedArtwork.title } : undefined} />
+        <p className="contact-layout__intro">{content.introduction}</p>
+        <aside>
+          {settings.email && <div><span>{labels.form.email}</span><a href={`mailto:${settings.email}`}>{settings.email}</a></div>}
+          {settings.instagram && <div><span>{settings.footerCopy?.instagramLabel || "Instagram"}</span><a href={settings.instagram} rel="noreferrer">{settings.footerCopy?.instagramLabel || "Instagram"}</a></div>}
+          {settings.location?.trim() && <div><span>{settings.footerCopy?.locationLabel || labels.exhibition.location}</span><p>{settings.location}</p></div>}
+          {settings.studioLocation?.trim() && <div><span>{settings.footerCopy?.studioLabel || "Studio location"}</span><p>{settings.studioLocation}</p></div>}
+        </aside>
+      </div>
     </section>
     <SiteFooter locale={locale} />
   </main>;

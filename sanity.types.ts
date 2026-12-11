@@ -49,6 +49,26 @@ export type SiteSettings = {
   youtube?: string;
   facebook?: string;
   location?: LocalizedString;
+  studioLocation?: LocalizedString;
+  footerCopy?: {
+    brand?: LocalizedString;
+    copyright?: LocalizedString;
+    rights?: LocalizedString;
+    direct?: LocalizedString;
+    response?: LocalizedString;
+    relations?: LocalizedString;
+    top?: LocalizedString;
+    locationLabel?: LocalizedString;
+    studioLabel?: LocalizedString;
+    telegramLabel?: LocalizedString;
+    whatsappLabel?: LocalizedString;
+    maxLabel?: LocalizedString;
+    wechatLabel?: LocalizedString;
+    instagramLabel?: LocalizedString;
+    youtubeLabel?: LocalizedString;
+    facebookLabel?: LocalizedString;
+    hideUnconfiguredLinks?: boolean;
+  };
   defaultShareImage?: ImageWithMetadata;
   navigationLabels?: Array<{
     key:
@@ -625,6 +645,8 @@ export type Exhibition = {
       _key: string;
     } & ArtworkReference
   >;
+  showArtworks?: boolean;
+  contentMigrated?: boolean;
   series?: Array<
     {
       _key: string;
@@ -903,7 +925,7 @@ export type ExhibitionWorksQueryResult = Array<{
 
 // Source: lib/sanity/queries.ts
 // Variable: artworksQuery
-// Query: *[_type == "artwork" && hideFromArchive != true] | order(artworkOrder asc, year desc) {  "slug": slug.current,  "title": coalesce(  select($locale == "ru" => title.ru, $locale == "zh" => title.zh, title.en),  title.en, title.ru, title.zh),  "year": string(year),  "medium": coalesce(    select($locale == "ru" => mediumRef->title.ru, $locale == "zh" => mediumRef->title.zh, mediumRef->title.en),    mediumRef->title.en, mediumRef->title.ru, mediumRef->title.zh, medium  ),  "dimensions": select(defined(dimensions.width) && defined(dimensions.height) => string(dimensions.width) + " × " + string(dimensions.height) + " " + coalesce(dimensions.unit, "cm"), "—"),  "widthCm": select(dimensions.unit == "in" => dimensions.width * 2.54, dimensions.unit == "mm" => dimensions.width / 10, dimensions.width),  "heightCm": select(dimensions.unit == "in" => dimensions.height * 2.54, dimensions.unit == "mm" => dimensions.height / 10, dimensions.height),  "imageSrc": mainImage.asset->url,  "imageAlt": coalesce(coalesce(  select($locale == "ru" => mainImage.alt.ru, $locale == "zh" => mainImage.alt.zh, mainImage.alt.en),  mainImage.alt.en, mainImage.alt.ru, mainImage.alt.zh), coalesce(  select($locale == "ru" => title.ru, $locale == "zh" => title.zh, title.en),  title.en, title.ru, title.zh)),  "primaryImageSrc": mainImage.asset->url,  "primaryImageAlt": coalesce(coalesce(  select($locale == "ru" => mainImage.alt.ru, $locale == "zh" => mainImage.alt.zh, mainImage.alt.en),  mainImage.alt.en, mainImage.alt.ru, mainImage.alt.zh), coalesce(  select($locale == "ru" => title.ru, $locale == "zh" => title.zh, title.en),  title.en, title.ru, title.zh)),  "primaryImageWidth": mainImage.asset->metadata.dimensions.width,  "primaryImageHeight": mainImage.asset->metadata.dimensions.height,  "detailImages": detailImages[]{    _type, asset, crop, hotspot,    "src": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height,    "alt": coalesce(coalesce(  select($locale == "ru" => alt.ru, $locale == "zh" => alt.zh, alt.en),  alt.en, alt.ru, alt.zh), coalesce(  select($locale == "ru" => ^.title.ru, $locale == "zh" => ^.title.zh, ^.title.en),  ^.title.en, ^.title.ru, ^.title.zh), "Artwork detail")  },  "textureImages": textureImages[]{    _type, asset, crop, hotspot,    "src": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height,    "alt": coalesce(coalesce(  select($locale == "ru" => alt.ru, $locale == "zh" => alt.zh, alt.en),  alt.en, alt.ru, alt.zh), coalesce(  select($locale == "ru" => ^.title.ru, $locale == "zh" => ^.title.zh, ^.title.en),  ^.title.en, ^.title.ru, ^.title.zh), "Artwork texture")  },  "artistComment": coalesce(  select($locale == "ru" => artistComment.ru, $locale == "zh" => artistComment.zh, artistComment.en),  artistComment.en, artistComment.ru, artistComment.zh),  "interiorImages": interiorImages[]{    "src": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height,    "alt": coalesce(coalesce(  select($locale == "ru" => alt.ru, $locale == "zh" => alt.zh, alt.en),  alt.en, alt.ru, alt.zh), coalesce(  select($locale == "ru" => ^.title.ru, $locale == "zh" => ^.title.zh, ^.title.en),  ^.title.en, ^.title.ru, ^.title.zh))  },  "relatedArtworkSlugs": relatedArtworks[]->slug.current,  viewInSpaceEnabled,  "preferredInteriorSceneSlug": preferredInteriorScene->slug.current,  frameAllowed,  trueScaleEnabled,  "video": select(    defined(videoFile.asset) || defined(videoExternalUrl) || defined(videoPoster.asset) => {      "src": coalesce(videoFile.asset->url, videoExternalUrl),      "poster": videoPoster{        _type, asset, crop, hotspot,        "src": asset->url,        "width": asset->metadata.dimensions.width,        "height": asset->metadata.dimensions.height,        "alt": coalesce(coalesce(  select($locale == "ru" => alt.ru, $locale == "zh" => alt.zh, alt.en),  alt.en, alt.ru, alt.zh), coalesce(  select($locale == "ru" => ^.videoTitle.ru, $locale == "zh" => ^.videoTitle.zh, ^.videoTitle.en),  ^.videoTitle.en, ^.videoTitle.ru, ^.videoTitle.zh), "Studio film")      },      "eyebrow": coalesce(  select($locale == "ru" => videoEyebrow.ru, $locale == "zh" => videoEyebrow.zh, videoEyebrow.en),  videoEyebrow.en, videoEyebrow.ru, videoEyebrow.zh),      "title": coalesce(  select($locale == "ru" => videoTitle.ru, $locale == "zh" => videoTitle.zh, videoTitle.en),  videoTitle.en, videoTitle.ru, videoTitle.zh),      "caption": coalesce(  select($locale == "ru" => videoCaption.ru, $locale == "zh" => videoCaption.zh, videoCaption.en),  videoCaption.en, videoCaption.ru, videoCaption.zh)    }  ),  "exhibition": exhibitions[0]->{    "slug": slug.current,    "title": coalesce(  select($locale == "ru" => title.ru, $locale == "zh" => title.zh, title.en),  title.en, title.ru, title.zh),    startDate, venue, city, country,    "image": coalesce(installationViews[0], cover){      _type, asset, crop, hotspot,      "alt": coalesce(coalesce(  select($locale == "ru" => alt.ru, $locale == "zh" => alt.zh, alt.en),  alt.en, alt.ru, alt.zh), coalesce(  select($locale == "ru" => ^.title.ru, $locale == "zh" => ^.title.zh, ^.title.en),  ^.title.en, ^.title.ru, ^.title.zh), "Exhibition view")    }  },  "series": coalesce(  select($locale == "ru" => series->title.ru, $locale == "zh" => series->title.zh, series->title.en),  series->title.en, series->title.ru, series->title.zh),  availability,  exhibitionFeatured, exhibitionOrder, exhibitionScale, exhibitionAlignment, exhibitionOffset,  showPrice,  "price": coalesce(    select($locale == "ru" => prices.rub, $locale == "zh" => prices.cny, prices.usd),    select($locale == "ru" && currency == "RUB" => price, $locale == "zh" && currency == "CNY" => price, $locale == "en" && currency == "USD" => price)  ),  "currency": select($locale == "ru" => "RUB", $locale == "zh" => "CNY", "USD"),  "description": coalesce(    pt::text(coalesce(  select($locale == "ru" => description.ru, $locale == "zh" => description.zh, description.en),  description.en, description.ru, description.zh)),    coalesce(  select($locale == "ru" => shortDescription.ru, $locale == "zh" => shortDescription.zh, shortDescription.en),  shortDescription.en, shortDescription.ru, shortDescription.zh)  )}
+// Query: *[_type == "artwork" && hideFromArchive != true] | order(artworkOrder asc, year desc) {  "slug": slug.current,  "title": coalesce(  select($locale == "ru" => title.ru, $locale == "zh" => title.zh, title.en),  title.en, title.ru, title.zh),  "year": string(year),  "medium": coalesce(    select($locale == "ru" => mediumRef->title.ru, $locale == "zh" => mediumRef->title.zh, mediumRef->title.en),    mediumRef->title.en, mediumRef->title.ru, mediumRef->title.zh, medium  ),  "dimensions": select(defined(dimensions.width) && defined(dimensions.height) => string(dimensions.width) + " × " + string(dimensions.height) + " " + coalesce(dimensions.unit, "cm"), "—"),  "widthCm": select(dimensions.unit == "in" => dimensions.width * 2.54, dimensions.unit == "mm" => dimensions.width / 10, dimensions.width),  "heightCm": select(dimensions.unit == "in" => dimensions.height * 2.54, dimensions.unit == "mm" => dimensions.height / 10, dimensions.height),  "imageSrc": mainImage.asset->url,  "imageAlt": coalesce(coalesce(  select($locale == "ru" => mainImage.alt.ru, $locale == "zh" => mainImage.alt.zh, mainImage.alt.en),  mainImage.alt.en, mainImage.alt.ru, mainImage.alt.zh), coalesce(  select($locale == "ru" => title.ru, $locale == "zh" => title.zh, title.en),  title.en, title.ru, title.zh)),  "primaryImageSrc": mainImage.asset->url,  "primaryImageAlt": coalesce(coalesce(  select($locale == "ru" => mainImage.alt.ru, $locale == "zh" => mainImage.alt.zh, mainImage.alt.en),  mainImage.alt.en, mainImage.alt.ru, mainImage.alt.zh), coalesce(  select($locale == "ru" => title.ru, $locale == "zh" => title.zh, title.en),  title.en, title.ru, title.zh)),  "primaryImageWidth": mainImage.asset->metadata.dimensions.width,  "primaryImageHeight": mainImage.asset->metadata.dimensions.height,  "detailImages": detailImages[]{    _type, asset, crop, hotspot,    "src": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height,    "alt": coalesce(coalesce(  select($locale == "ru" => alt.ru, $locale == "zh" => alt.zh, alt.en),  alt.en, alt.ru, alt.zh), coalesce(  select($locale == "ru" => ^.title.ru, $locale == "zh" => ^.title.zh, ^.title.en),  ^.title.en, ^.title.ru, ^.title.zh), "Artwork detail")  },  "textureImages": textureImages[]{    _type, asset, crop, hotspot,    "src": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height,    "alt": coalesce(coalesce(  select($locale == "ru" => alt.ru, $locale == "zh" => alt.zh, alt.en),  alt.en, alt.ru, alt.zh), coalesce(  select($locale == "ru" => ^.title.ru, $locale == "zh" => ^.title.zh, ^.title.en),  ^.title.en, ^.title.ru, ^.title.zh), "Artwork texture")  },  "artistComment": coalesce(  select($locale == "ru" => artistComment.ru, $locale == "zh" => artistComment.zh, artistComment.en),  artistComment.en, artistComment.ru, artistComment.zh),  "interiorImages": interiorImages[]{    "src": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height,    "alt": coalesce(coalesce(  select($locale == "ru" => alt.ru, $locale == "zh" => alt.zh, alt.en),  alt.en, alt.ru, alt.zh), coalesce(  select($locale == "ru" => ^.title.ru, $locale == "zh" => ^.title.zh, ^.title.en),  ^.title.en, ^.title.ru, ^.title.zh))  },  "relatedArtworkSlugs": relatedArtworks[]->slug.current,  viewInSpaceEnabled,  "preferredInteriorSceneSlug": preferredInteriorScene->slug.current,  frameAllowed,  trueScaleEnabled,  "video": select(    defined(videoFile.asset) || defined(videoExternalUrl) || defined(videoPoster.asset) => {      "src": coalesce(videoFile.asset->url, videoExternalUrl),      "poster": videoPoster{        _type, asset, crop, hotspot,        "src": asset->url,        "width": asset->metadata.dimensions.width,        "height": asset->metadata.dimensions.height,        "alt": coalesce(coalesce(  select($locale == "ru" => alt.ru, $locale == "zh" => alt.zh, alt.en),  alt.en, alt.ru, alt.zh), coalesce(  select($locale == "ru" => ^.videoTitle.ru, $locale == "zh" => ^.videoTitle.zh, ^.videoTitle.en),  ^.videoTitle.en, ^.videoTitle.ru, ^.videoTitle.zh), "Studio film")      },      "eyebrow": coalesce(  select($locale == "ru" => videoEyebrow.ru, $locale == "zh" => videoEyebrow.zh, videoEyebrow.en),  videoEyebrow.en, videoEyebrow.ru, videoEyebrow.zh),      "title": coalesce(  select($locale == "ru" => videoTitle.ru, $locale == "zh" => videoTitle.zh, videoTitle.en),  videoTitle.en, videoTitle.ru, videoTitle.zh),      "caption": coalesce(  select($locale == "ru" => videoCaption.ru, $locale == "zh" => videoCaption.zh, videoCaption.en),  videoCaption.en, videoCaption.ru, videoCaption.zh)    }  ),  "exhibition": (*[_type == "exhibition" && (^._id in artworks[]._ref || (contentMigrated != true && _id in ^.exhibitions[]._ref))] | order(startDate desc))[0]{    "slug": slug.current,    "title": coalesce(  select($locale == "ru" => title.ru, $locale == "zh" => title.zh, title.en),  title.en, title.ru, title.zh),    startDate, venue, city, country,    "image": coalesce(gallery[defined(asset)][0], select(contentMigrated != true => installationViews[defined(asset)][0]), cover){      _type, asset, crop, hotspot,      "src": asset->url,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "alt": coalesce(coalesce(  select($locale == "ru" => alt.ru, $locale == "zh" => alt.zh, alt.en),  alt.en, alt.ru, alt.zh), coalesce(  select($locale == "ru" => ^.title.ru, $locale == "zh" => ^.title.zh, ^.title.en),  ^.title.en, ^.title.ru, ^.title.zh), "Exhibition view")    }  },  "series": coalesce(  select($locale == "ru" => series->title.ru, $locale == "zh" => series->title.zh, series->title.en),  series->title.en, series->title.ru, series->title.zh),  availability,  exhibitionFeatured, exhibitionOrder, exhibitionScale, exhibitionAlignment, exhibitionOffset,  showPrice,  "price": coalesce(    select($locale == "ru" => prices.rub, $locale == "zh" => prices.cny, prices.usd),    select($locale == "ru" && currency == "RUB" => price, $locale == "zh" && currency == "CNY" => price, $locale == "en" && currency == "USD" => price)  ),  "currency": select($locale == "ru" => "RUB", $locale == "zh" => "CNY", "USD"),  "description": coalesce(    pt::text(coalesce(  select($locale == "ru" => description.ru, $locale == "zh" => description.zh, description.en),  description.en, description.ru, description.zh)),    coalesce(  select($locale == "ru" => shortDescription.ru, $locale == "zh" => shortDescription.zh, shortDescription.en),  shortDescription.en, shortDescription.ru, shortDescription.zh)  )}
 export type ArtworksQueryResult = Array<{
   slug: string;
   title: string | null;
@@ -978,6 +1000,9 @@ export type ArtworksQueryResult = Array<{
       asset: SanityImageAssetReference | null;
       crop: SanityImageCrop | null;
       hotspot: SanityImageHotspot | null;
+      src: string | null;
+      width: number | null;
+      height: number | null;
       alt: string | "Exhibition view";
     } | null;
   } | null;
@@ -1063,7 +1088,7 @@ export type SeriesQueryResult = Array<{
 
 // Source: lib/sanity/queries.ts
 // Variable: exhibitionsQuery
-// Query: *[_type == "exhibition"] | order(startDate desc) {  "slug": slug.current,  "title": coalesce(  select($locale == "ru" => title.ru, $locale == "zh" => title.zh, title.en),  title.en, title.ru, title.zh), type, startDate, endDate, venue, city, country,  "introduction": coalesce(  select($locale == "ru" => shortDescription.ru, $locale == "zh" => shortDescription.zh, shortDescription.en),  shortDescription.en, shortDescription.ru, shortDescription.zh),  "description": coalesce(pt::text(coalesce(  select($locale == "ru" => description.ru, $locale == "zh" => description.zh, description.en),  description.en, description.ru, description.zh)), coalesce(  select($locale == "ru" => shortDescription.ru, $locale == "zh" => shortDescription.zh, shortDescription.en),  shortDescription.en, shortDescription.ru, shortDescription.zh)),  "imageSrc": coalesce(installationViews[0].asset->url, cover.asset->url),  "imageAlt": coalesce(coalesce(  select($locale == "ru" => cover.alt.ru, $locale == "zh" => cover.alt.zh, cover.alt.en),  cover.alt.en, cover.alt.ru, cover.alt.zh), coalesce(  select($locale == "ru" => title.ru, $locale == "zh" => title.zh, title.en),  title.en, title.ru, title.zh)),  "artworkSlugs": *[_type == "artwork" && references(^._id) && hideFromArchive != true] | order(artworkOrder asc, year desc).slug.current,  "seoTitle": coalesce(  select($locale == "ru" => seo.title.ru, $locale == "zh" => seo.title.zh, seo.title.en),  seo.title.en, seo.title.ru, seo.title.zh),  "seoDescription": coalesce(  select($locale == "ru" => seo.description.ru, $locale == "zh" => seo.description.zh, seo.description.en),  seo.description.en, seo.description.ru, seo.description.zh),  "seoImageSrc": seo.ogImage.asset->url}
+// Query: *[_type == "exhibition"] | order(startDate desc) {  "slug": slug.current,  "title": coalesce(  select($locale == "ru" => title.ru, $locale == "zh" => title.zh, title.en),  title.en, title.ru, title.zh), type, startDate, endDate, venue, city, country,  "introduction": coalesce(  select($locale == "ru" => shortDescription.ru, $locale == "zh" => shortDescription.zh, shortDescription.en),  shortDescription.en, shortDescription.ru, shortDescription.zh),  "description": pt::text(coalesce(  select($locale == "ru" => description.ru, $locale == "zh" => description.zh, description.en),  description.en, description.ru, description.zh)),  "cover": cover {    "src": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height,    "alt": coalesce(coalesce(  select($locale == "ru" => alt.ru, $locale == "zh" => alt.zh, alt.en),  alt.en, alt.ru, alt.zh), coalesce(  select($locale == "ru" => ^.title.ru, $locale == "zh" => ^.title.zh, ^.title.en),  ^.title.en, ^.title.ru, ^.title.zh))  },  "photos": (coalesce(gallery, []) + select(contentMigrated == true => [], coalesce(installationViews, [])))[defined(asset)] {    "src": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height,    "alt": coalesce(coalesce(  select($locale == "ru" => alt.ru, $locale == "zh" => alt.zh, alt.en),  alt.en, alt.ru, alt.zh), coalesce(  select($locale == "ru" => ^.title.ru, $locale == "zh" => ^.title.zh, ^.title.en),  ^.title.en, ^.title.ru, ^.title.zh)), "caption": coalesce(  select($locale == "ru" => caption.ru, $locale == "zh" => caption.zh, caption.en),  caption.en, caption.ru, caption.zh), photographer  },  showArtworks,  "artworkSlugs": array::compact(    coalesce(artworks[]->{"slug": select(hideFromArchive != true => slug.current)}.slug, []) +    select(contentMigrated == true => [], *[_type == "artwork" && ^._id in exhibitions[]._ref && hideFromArchive != true] | order(artworkOrder asc, year desc).slug.current)  ),  "seoTitle": coalesce(  select($locale == "ru" => seo.title.ru, $locale == "zh" => seo.title.zh, seo.title.en),  seo.title.en, seo.title.ru, seo.title.zh),  "seoDescription": coalesce(  select($locale == "ru" => seo.description.ru, $locale == "zh" => seo.description.zh, seo.description.en),  seo.description.en, seo.description.ru, seo.description.zh),  "seoImageSrc": seo.ogImage.asset->url}
 export type ExhibitionsQueryResult = Array<{
   slug: string;
   title: string | null;
@@ -1075,9 +1100,24 @@ export type ExhibitionsQueryResult = Array<{
   country: string | null;
   introduction: string | null;
   description: string;
-  imageSrc: string | null;
-  imageAlt: string | null;
-  artworkSlugs: Array<string>;
+  cover: {
+    src: string | null;
+    width: number | null;
+    height: number | null;
+    alt: string | null;
+  } | null;
+  photos:
+    | Array<{
+        src: string | null;
+        width: number | null;
+        height: number | null;
+        alt: string | null;
+        caption: string | null;
+        photographer: string | null;
+      }>
+    | Array<never>;
+  showArtworks: boolean | null;
+  artworkSlugs: Array<string> | Array<never>;
   seoTitle: string | null;
   seoDescription: string | null;
   seoImageSrc: string | null;
@@ -1151,7 +1191,7 @@ export type ContactPageQueryResult = {
 
 // Source: lib/sanity/queries.ts
 // Variable: siteSettingsQuery
-// Query: coalesce(*[_id == "siteSettings" && _type == "siteSettings"][0], *[_type == "siteSettings"][0]) {  siteTitle, email, phone, instagram, telegram, whatsapp, maxUrl, wechatUrl, youtube, facebook,  headerLogoMode, headerLogoText,  "headerLogoSrc": headerLogoImage.asset->url,  "location": coalesce(  select($locale == "ru" => location.ru, $locale == "zh" => location.zh, location.en),  location.en, location.ru, location.zh),  "siteDescription": coalesce(  select($locale == "ru" => siteDescription.ru, $locale == "zh" => siteDescription.zh, siteDescription.en),  siteDescription.en, siteDescription.ru, siteDescription.zh),  "shareImage": defaultShareImage.asset->url,  "navigation": navigationLabels[]{key, hidden, "label": select($locale == "ru" => label.ru, $locale == "zh" => label.zh, label.en)}}
+// Query: coalesce(*[_id == "siteSettings" && _type == "siteSettings"][0], *[_type == "siteSettings"][0]) {  siteTitle, email, phone, instagram, telegram, whatsapp, maxUrl, wechatUrl, youtube, facebook,  headerLogoMode, headerLogoText,  "headerLogoSrc": headerLogoImage.asset->url,  "location": coalesce(  select($locale == "ru" => location.ru, $locale == "zh" => location.zh, location.en),  location.en, location.ru, location.zh),  "studioLocation": coalesce(  select($locale == "ru" => studioLocation.ru, $locale == "zh" => studioLocation.zh, studioLocation.en),  studioLocation.en, studioLocation.ru, studioLocation.zh),  footerCopy {    "brand": coalesce(  select($locale == "ru" => brand.ru, $locale == "zh" => brand.zh, brand.en),  brand.en, brand.ru, brand.zh),    "copyright": coalesce(  select($locale == "ru" => copyright.ru, $locale == "zh" => copyright.zh, copyright.en),  copyright.en, copyright.ru, copyright.zh),    "rights": coalesce(  select($locale == "ru" => rights.ru, $locale == "zh" => rights.zh, rights.en),  rights.en, rights.ru, rights.zh),    "direct": coalesce(  select($locale == "ru" => direct.ru, $locale == "zh" => direct.zh, direct.en),  direct.en, direct.ru, direct.zh),    "response": coalesce(  select($locale == "ru" => response.ru, $locale == "zh" => response.zh, response.en),  response.en, response.ru, response.zh),    "relations": coalesce(  select($locale == "ru" => relations.ru, $locale == "zh" => relations.zh, relations.en),  relations.en, relations.ru, relations.zh),    "top": coalesce(  select($locale == "ru" => top.ru, $locale == "zh" => top.zh, top.en),  top.en, top.ru, top.zh),    "locationLabel": coalesce(  select($locale == "ru" => locationLabel.ru, $locale == "zh" => locationLabel.zh, locationLabel.en),  locationLabel.en, locationLabel.ru, locationLabel.zh),    "studioLabel": coalesce(  select($locale == "ru" => studioLabel.ru, $locale == "zh" => studioLabel.zh, studioLabel.en),  studioLabel.en, studioLabel.ru, studioLabel.zh),    "telegramLabel": coalesce(  select($locale == "ru" => telegramLabel.ru, $locale == "zh" => telegramLabel.zh, telegramLabel.en),  telegramLabel.en, telegramLabel.ru, telegramLabel.zh),    "whatsappLabel": coalesce(  select($locale == "ru" => whatsappLabel.ru, $locale == "zh" => whatsappLabel.zh, whatsappLabel.en),  whatsappLabel.en, whatsappLabel.ru, whatsappLabel.zh),    "maxLabel": coalesce(  select($locale == "ru" => maxLabel.ru, $locale == "zh" => maxLabel.zh, maxLabel.en),  maxLabel.en, maxLabel.ru, maxLabel.zh),    "wechatLabel": coalesce(  select($locale == "ru" => wechatLabel.ru, $locale == "zh" => wechatLabel.zh, wechatLabel.en),  wechatLabel.en, wechatLabel.ru, wechatLabel.zh),    "instagramLabel": coalesce(  select($locale == "ru" => instagramLabel.ru, $locale == "zh" => instagramLabel.zh, instagramLabel.en),  instagramLabel.en, instagramLabel.ru, instagramLabel.zh),    "youtubeLabel": coalesce(  select($locale == "ru" => youtubeLabel.ru, $locale == "zh" => youtubeLabel.zh, youtubeLabel.en),  youtubeLabel.en, youtubeLabel.ru, youtubeLabel.zh),    "facebookLabel": coalesce(  select($locale == "ru" => facebookLabel.ru, $locale == "zh" => facebookLabel.zh, facebookLabel.en),  facebookLabel.en, facebookLabel.ru, facebookLabel.zh),    hideUnconfiguredLinks  },  "siteDescription": coalesce(  select($locale == "ru" => siteDescription.ru, $locale == "zh" => siteDescription.zh, siteDescription.en),  siteDescription.en, siteDescription.ru, siteDescription.zh),  "shareImage": defaultShareImage.asset->url,  "navigation": navigationLabels[]{key, hidden, "label": select($locale == "ru" => label.ru, $locale == "zh" => label.zh, label.en)}}
 export type SiteSettingsQueryResult = {
   siteTitle: string;
   email: string | null;
@@ -1167,6 +1207,26 @@ export type SiteSettingsQueryResult = {
   headerLogoText: string | null;
   headerLogoSrc: string | null;
   location: string | null;
+  studioLocation: string | null;
+  footerCopy: {
+    brand: string | null;
+    copyright: string | null;
+    rights: string | null;
+    direct: string | null;
+    response: string | null;
+    relations: string | null;
+    top: string | null;
+    locationLabel: string | null;
+    studioLabel: string | null;
+    telegramLabel: string | null;
+    whatsappLabel: string | null;
+    maxLabel: string | null;
+    wechatLabel: string | null;
+    instagramLabel: string | null;
+    youtubeLabel: string | null;
+    facebookLabel: string | null;
+    hideUnconfiguredLinks: boolean | null;
+  } | null;
   siteDescription: string | null;
   shareImage: string | null;
   navigation: Array<{

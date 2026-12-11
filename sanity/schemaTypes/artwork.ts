@@ -47,7 +47,7 @@ export const artwork = defineType({
     defineField({ name: "description", type: "localizedPortableText", group: "text" }),
     defineField({ name: "artistComment", type: "localizedText", group: "text" }),
     defineField({ name: "additionalText", type: "localizedPortableText", group: "text" }),
-    defineField({ name: "exhibitions", type: "array", of: [defineArrayMember({ type: "reference", to: [{ type: "exhibition" }] })], group: "display" }),
+    defineField({ name: "exhibitions", type: "array", hidden: true, readOnly: true, of: [defineArrayMember({ type: "reference", to: [{ type: "exhibition" }] })], group: "display" }),
     defineField({ name: "relatedArtworks", type: "array", of: [defineArrayMember({ type: "reference", to: [{ type: "artwork" }] })], group: "display", hidden: true, readOnly: true }),
     defineField({ name: "featured", type: "boolean", group: "display", initialValue: false }),
     defineField({ name: "showOnHomepage", type: "boolean", group: "display", initialValue: false }),

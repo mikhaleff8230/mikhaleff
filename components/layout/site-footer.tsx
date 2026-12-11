@@ -10,37 +10,46 @@ function EditorialLink({ href, label, icon: Icon, direct = false }: { href?: str
 
 export async function SiteFooter({ locale }: { locale: string }) {
   const settings = await getSiteSettings(locale);
-  const labels = getInterfaceCopy(locale).footer;
+  const copy = getInterfaceCopy(locale);
+  const labels = copy.footer;
+  const footer = settings.footerCopy;
+  const directLinks = [
+    { href: settings.telegram, label: footer?.telegramLabel || "Telegram", icon: Send },
+    { href: settings.whatsapp, label: footer?.whatsappLabel || "WhatsApp", icon: MessageCircle },
+    { href: settings.maxUrl, label: footer?.maxLabel || "MAX", icon: MessageCircle, optional: true },
+    { href: settings.wechatUrl, label: footer?.wechatLabel || "WeChat", icon: MessageCircle, optional: true },
+  ].filter((link) => link.href || (!link.optional && !footer?.hideUnconfiguredLinks));
+  const socialLinks = [
+    { href: settings.instagram, label: footer?.instagramLabel || "Instagram", icon: Camera },
+    { href: settings.youtube, label: footer?.youtubeLabel || "YouTube", icon: Play },
+    { href: settings.facebook, label: footer?.facebookLabel || "Facebook", icon: Users },
+  ].filter((link) => link.href || !footer?.hideUnconfiguredLinks);
 
   return (
     <footer className="site-footer">
       <div className="site-footer__brand">
-        <Link className="wordmark" href={`/${locale}`}>{settings.siteTitle}</Link>
-        <p>© {new Date().getFullYear()} Alexander Mikhaleff.<br />{labels.rights}</p>
+        <Link className="wordmark" href={`/${locale}`}>{footer?.brand || settings.siteTitle}</Link>
+        <p>{footer?.copyright || `© ${new Date().getFullYear()} Alexander Mikhaleff.`}<br />{footer?.rights || labels.rights}</p>
       </div>
 
       <div className="footer-direct">
-        <p className="footer-label">{labels.direct}</p>
-        <EditorialLink href={settings.telegram} label="Telegram" icon={Send} direct />
-        <EditorialLink href={settings.whatsapp} label="WhatsApp" icon={MessageCircle} direct />
-        {settings.maxUrl && <EditorialLink href={settings.maxUrl} label="MAX" icon={MessageCircle} direct />}
-        {settings.wechatUrl && <EditorialLink href={settings.wechatUrl} label="WeChat" icon={MessageCircle} direct />}
-        <small>{labels.response}</small>
+        <p className="footer-label">{footer?.direct || labels.direct}</p>
+        {directLinks.map(({ href, label, icon }, index) => <EditorialLink key={index} href={href} label={label} icon={icon} direct />)}
+        <small>{footer?.response || labels.response}</small>
       </div>
 
       <div className="site-footer__relations">
-        <p>{labels.relations}</p>
+        <p>{footer?.relations || labels.relations}</p>
         <nav className="footer-social" aria-label="Social media">
-          <EditorialLink href={settings.instagram} label="Instagram" icon={Camera} />
-          <EditorialLink href={settings.youtube} label="YouTube" icon={Play} />
-          <EditorialLink href={settings.facebook} label="Facebook" icon={Users} />
+          {socialLinks.map(({ href, label, icon }, index) => <EditorialLink key={index} href={href} label={label} icon={icon} />)}
         </nav>
       </div>
 
       <div className="site-footer__meta">
-        <a href={`mailto:${settings.email}`}>{settings.email}</a>
-        <span>{settings.location}</span>
-        <a href="#top">{labels.top} ↑</a>
+        {settings.email && <a href={`mailto:${settings.email}`}>{settings.email}</a>}
+        {settings.location?.trim() && <div><span>{footer?.locationLabel || copy.exhibition.location}</span><p>{settings.location}</p></div>}
+        {settings.studioLocation?.trim() && <div><span>{footer?.studioLabel || "Studio location"}</span><p>{settings.studioLocation}</p></div>}
+        <a href="#top">{footer?.top || labels.top} ↑</a>
       </div>
     </footer>
   );

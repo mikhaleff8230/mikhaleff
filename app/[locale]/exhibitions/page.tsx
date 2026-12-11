@@ -19,7 +19,7 @@ export default async function ExhibitionsPage({ params }: { params: Promise<{ lo
   if (!isSupportedLocale(locale)) notFound();
   const [exhibitions, page] = await Promise.all([getExhibitions(locale), getArchivePage(locale, "exhibitions")]);
   return (
-    <main className="editorial-page">
+    <main className="editorial-page exhibitions-page">
       <SiteHeader locale={locale} />
       <PageIntro eyebrow={page.eyebrow} title={page.title} subtitle={page.subtitle} />
       <ExhibitionsIndex locale={locale} exhibitions={exhibitions} />

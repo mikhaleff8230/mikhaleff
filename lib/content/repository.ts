@@ -141,14 +141,39 @@ export async function getSeries(locale: string): Promise<readonly SeriesEntry[]>
   } catch { return fallbackSeries; }
 }
 
-type RawExhibition = Omit<ExhibitionEntry, "image" | "year" | "dates" | "format"> & { type?: string; startDate?: string; endDate?: string; imageSrc?: string; imageAlt?: string };
+type RawExhibition = Omit<ExhibitionEntry, "image" | "photos" | "year" | "dates" | "format"> & {
+  type?: string;
+  startDate?: string;
+  endDate?: string;
+  cover?: RawSanityImage;
+  photos?: (RawSanityImage & { caption?: string; photographer?: string })[];
+};
 
 export async function getExhibitions(locale: string): Promise<readonly ExhibitionEntry[]> {
   if (!sanityConfigured) return fallbackExhibitions;
   try {
     const entries = await sanityClient.fetch<ExhibitionsQueryResult>(exhibitionsQuery, { locale }, fetchOptions) as unknown as RawExhibition[];
-    const formatLabels = locale === "ru" ? { solo: "Персональная выставка", group: "Групповая выставка" } : locale === "zh" ? { solo: "个展", group: "群展" } : { solo: "Solo exhibition", group: "Group exhibition" };
-    return entries.length ? entries.map((entry) => ({ ...entry, year: entry.startDate?.slice(0, 4) || "", dates: [entry.startDate, entry.endDate].filter(Boolean).join(" — "), format: entry.type === "solo" ? formatLabels.solo : formatLabels.group, image: image(entry.imageSrc, entry.imageAlt, fallbackExhibitions[0].image) })) : fallbackExhibitions;
+    const formatLabels = locale === "ru"
+      ? { solo: "Персональная выставка", group: "Групповая выставка", fair: "Арт-ярмарка", museum: "Музейная выставка", project: "Проект" }
+      : locale === "zh"
+        ? { solo: "个展", group: "群展", fair: "艺术博览会", museum: "美术馆展览", project: "项目" }
+        : { solo: "Solo exhibition", group: "Group exhibition", fair: "Art fair", museum: "Museum exhibition", project: "Project" };
+    return entries.length ? entries.map(({ photos: sources, cover: coverSource, ...entry }) => {
+      const cover = configuredImage(coverSource);
+      const photos = (sources || []).flatMap((source) => {
+        const photo = configuredImage(source);
+        return photo ? [{ ...photo, caption: source.caption, photographer: source.photographer }] : [];
+      });
+      return {
+        ...entry,
+        artworkSlugs: Array.from(new Set(entry.artworkSlugs)),
+        year: entry.startDate?.slice(0, 4) || "",
+        dates: [entry.startDate, entry.endDate].filter(Boolean).join(" — "),
+        format: formatLabels[entry.type as keyof typeof formatLabels] || "",
+        image: cover || photos[0] || fallbackExhibitions[0].image,
+        photos: photos.length ? photos : cover ? [cover] : [],
+      };
+    }) : fallbackExhibitions;
   } catch { return fallbackExhibitions; }
 }
 
@@ -275,6 +300,26 @@ export type SiteSettings = {
   youtube?: string;
   facebook?: string;
   location: string;
+  studioLocation?: string | null;
+  footerCopy?: {
+    brand?: string | null;
+    copyright?: string | null;
+    rights?: string | null;
+    direct?: string | null;
+    response?: string | null;
+    relations?: string | null;
+    top?: string | null;
+    locationLabel?: string | null;
+    studioLabel?: string | null;
+    telegramLabel?: string | null;
+    whatsappLabel?: string | null;
+    maxLabel?: string | null;
+    wechatLabel?: string | null;
+    instagramLabel?: string | null;
+    youtubeLabel?: string | null;
+    facebookLabel?: string | null;
+    hideUnconfiguredLinks?: boolean | null;
+  } | null;
   siteDescription?: string;
   shareImage?: string;
   navigation?: readonly { key: string; label?: string; hidden?: boolean }[] | null;

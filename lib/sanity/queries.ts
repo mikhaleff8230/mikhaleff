@@ -88,12 +88,15 @@ export const artworksQuery = defineQuery(`*[_type == "artwork" && hideFromArchiv
       "caption": ${localized("videoCaption")}
     }
   ),
-  "exhibition": exhibitions[0]->{
+  "exhibition": (*[_type == "exhibition" && (^._id in artworks[]._ref || (contentMigrated != true && _id in ^.exhibitions[]._ref))] | order(startDate desc))[0]{
     "slug": slug.current,
     "title": ${localized("title")},
     startDate, venue, city, country,
-    "image": coalesce(installationViews[0], cover){
+    "image": coalesce(gallery[defined(asset)][0], select(contentMigrated != true => installationViews[defined(asset)][0]), cover){
       _type, asset, crop, hotspot,
+      "src": asset->url,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height,
       "alt": coalesce(${localized("alt")}, ${localized("^.title")}, "Exhibition view")
     }
   },
@@ -154,10 +157,20 @@ export const exhibitionsQuery = defineQuery(`*[_type == "exhibition"] | order(st
   "slug": slug.current,
   "title": ${localized("title")}, type, startDate, endDate, venue, city, country,
   "introduction": ${localized("shortDescription")},
-  "description": coalesce(pt::text(${localized("description")}), ${localized("shortDescription")}),
-  "imageSrc": coalesce(installationViews[0].asset->url, cover.asset->url),
-  "imageAlt": coalesce(${localized("cover.alt")}, ${localized("title")}),
-  "artworkSlugs": *[_type == "artwork" && references(^._id) && hideFromArchive != true] | order(artworkOrder asc, year desc).slug.current,
+  "description": pt::text(${localized("description")}),
+  "cover": cover {
+    "src": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height,
+    "alt": coalesce(${localized("alt")}, ${localized("^.title")})
+  },
+  "photos": (coalesce(gallery, []) + select(contentMigrated == true => [], coalesce(installationViews, [])))[defined(asset)] {
+    "src": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height,
+    "alt": coalesce(${localized("alt")}, ${localized("^.title")}), "caption": ${localized("caption")}, photographer
+  },
+  showArtworks,
+  "artworkSlugs": array::compact(
+    coalesce(artworks[]->{"slug": select(hideFromArchive != true => slug.current)}.slug, []) +
+    select(contentMigrated == true => [], *[_type == "artwork" && ^._id in exhibitions[]._ref && hideFromArchive != true] | order(artworkOrder asc, year desc).slug.current)
+  ),
   "seoTitle": ${localized("seo.title")},
   "seoDescription": ${localized("seo.description")},
   "seoImageSrc": seo.ogImage.asset->url
@@ -220,6 +233,26 @@ export const siteSettingsQuery = defineQuery(`coalesce(*[_id == "siteSettings" &
   headerLogoMode, headerLogoText,
   "headerLogoSrc": headerLogoImage.asset->url,
   "location": ${localized("location")},
+  "studioLocation": ${localized("studioLocation")},
+  footerCopy {
+    "brand": ${localized("brand")},
+    "copyright": ${localized("copyright")},
+    "rights": ${localized("rights")},
+    "direct": ${localized("direct")},
+    "response": ${localized("response")},
+    "relations": ${localized("relations")},
+    "top": ${localized("top")},
+    "locationLabel": ${localized("locationLabel")},
+    "studioLabel": ${localized("studioLabel")},
+    "telegramLabel": ${localized("telegramLabel")},
+    "whatsappLabel": ${localized("whatsappLabel")},
+    "maxLabel": ${localized("maxLabel")},
+    "wechatLabel": ${localized("wechatLabel")},
+    "instagramLabel": ${localized("instagramLabel")},
+    "youtubeLabel": ${localized("youtubeLabel")},
+    "facebookLabel": ${localized("facebookLabel")},
+    hideUnconfiguredLinks
+  },
   "siteDescription": ${localized("siteDescription")},
   "shareImage": defaultShareImage.asset->url,
   "navigation": navigationLabels[]{key, hidden, "label": select($locale == "ru" => label.ru, $locale == "zh" => label.zh, label.en)}
